@@ -18,6 +18,15 @@ video{width:100%;max-width:560px;border:8px solid #fff0f2;border-radius:15px;box
 #letter{display:none;position:fixed;inset:0;z-index:20;background:#10030bdc;align-items:center;justify-content:center;padding:18px}.letter{background:var(--cream);color:#5b1630;border-radius:20px;padding:28px;max-width:480px;max-height:85vh;overflow:auto;line-height:1.8;box-shadow:0 0 45px #ff91b4}
 .heart{font-size:58px;cursor:pointer;filter:drop-shadow(0 0 12px #ff8bad);animation:pulse 1.3s infinite}@keyframes pulse{50%{transform:scale(1.13)}}
 .float{position:fixed;z-index:30;pointer-events:none;animation:rise 3.5s linear forwards}@keyframes rise{to{transform:translateY(-100vh) rotate(35deg);opacity:0}}
+#finalSurpriseModal{display:none;position:fixed;inset:0;z-index:50;background:#16030ddd;backdrop-filter:blur(9px);align-items:center;justify-content:center;padding:20px}
+#finalSurpriseModal.show{display:flex}
+.surprise-card{position:relative;max-width:520px;width:100%;padding:34px 26px;text-align:center;color:#64152f;background:linear-gradient(145deg,#fff4f5,#f5c4d1);border:5px solid #d77b98;border-radius:28px;box-shadow:0 0 0 8px #5b1230,0 25px 90px #0009;animation:surpriseIn .75s cubic-bezier(.16,1,.3,1) both}
+.surprise-card h2{color:#8a2448;font-size:clamp(27px,6vw,39px);margin:10px}
+.surprise-card p{margin:12px auto;line-height:1.85}
+.surprise-rose{font-size:58px;animation:roseSway 2.5s ease-in-out infinite}
+.surprise-close{background:#741b3c}
+@keyframes surpriseIn{from{opacity:0;transform:translateY(35px) scale(.78) rotate(-3deg)}to{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+@keyframes roseSway{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.1)}}
 footer{text-align:center;padding:30px;color:#e99ab0}
 /* Romantic scroll reveals and photo transitions */
 .reveal{opacity:0;transform:translateY(46px) scale(.975);filter:blur(5px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.75,.25,1),filter .85s ease;will-change:opacity,transform}
@@ -104,7 +113,7 @@ footer{border-top:1px solid var(--line);background:rgba(15,3,9,.3);font-size:12p
 <body>
 <nav><a href="#home">Bebu ♡</a><a href="#memories">Our moments</a><a href="#letterSection">Love letter</a><a href="#forever">Forever</a><button class="music-btn" id="musicToggle" onclick="toggleMusic()">♫ Play our song</button></nav>
 <section class="hero" id="home"><div class="hero-content"><div class="eyebrow">A LITTLE SURPRISE MADE WITH LOVE</div><h1>Happy Monthsary,<br>Bebu ♡</h1><img class="hero-portrait" src="This is her.jpg" alt="My beautiful Bebu"><div class="portrait-caption">My favorite view will always be you. ♡</div><p>Another month with you, and my heart still chooses you every single day.</p><button onclick="openLetter()">Open your surprise 💌</button><div class="heart" onclick="hearts(event)">❤️</div><small>psst... tap the heart</small><p><small>Tap “Play our song” to hear the song I want to be ours. ♫</small></p></div></section>
-<section id="ourSong"><div class="song-panel"><div class="eyebrow">A LITTLE MELODY, JUST FOR US</div><h2>Our song — “Palagi” ♡</h2><p>TJ Monterde — a little reminder that no matter what happens, I will keep choosing you.</p><div class="music-art" id="musicArt"><span>♪</span><span>♫</span><span>♡</span><span>♫</span><span>♪</span></div><div class="video-wrap"><iframe id="ourSongPlayer" src="https://www.youtube-nocookie.com/embed/v82VtUUGFqk?enablejsapi=1&rel=0&playsinline=1" title="TJ Monterde - Palagi Official Music Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><button class="music-btn" id="mainMusicToggle" onclick="toggleMusic()">♫ Play our song</button><p class="song-note">Palagi — TJ Monterde. Press play whenever you want to hear our song. ♡</p><div class="song-note" style="max-width:650px;margin:24px auto 0;font-size:1.05rem;line-height:1.9">“Bebu, I want this song to remind you that whatever happens, I'll keep choosing you. Even on the days when things aren't easy, I still want to understand you, grow with you, and find my way back to you. I don't just want the happy moments with you I want all the ordinary days, too. I want to be yours, palagi. I love you. ♡”</div></div></section>
+<section id="ourSong"><div class="song-panel"><div class="eyebrow">A LITTLE MELODY, JUST FOR US</div><h2>Our song — “Palagi” ♡</h2><p>TJ Monterde — a little reminder that no matter what happens, I will keep choosing you.</p><div class="music-art" id="musicArt"><span>♪</span><span>♫</span><span>♡</span><span>♫</span><span>♪</span></div><div class="video-wrap"><iframe id="ourSongPlayer" src="https://www.youtube-nocookie.com/embed/v82VtUUGFqk?enablejsapi=1&rel=0&playsinline=1" title="TJ Monterde - Palagi Official Music Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><button class="music-btn" id="mainMusicToggle" onclick="toggleMusic()">♫ Play our song</button><p class="song-note">Palagi — TJ Monterde. Press play whenever you want to hear our song. ♡</p><div class="song-note" style="max-width:650px;margin:24px auto 0;font-size:1.05rem;line-height:1.9">“Bebu, I want this song to remind you that whatever happens, I'll keep choosing you. Even on the days when things aren't easy, I still want to understand you, grow with you, and find my way back to you. I don't just want the happy moments with you—I want all the ordinary days, too. I want to be yours, palagi. I love you. ♡”</div></div></section>
 <section id="memories"><h2>Our little memories ♡</h2><p>Some of my favorite moments are the ones I get to share with you.</p>
 <div class="featured-love"><img src="This is her.jpg" alt="My pretty Bebu, the girl I love"><strong>My pretty Bebu — the girl who has my whole heart. ♡</strong></div>
 <div class="gallery">
@@ -122,6 +131,19 @@ footer{border-top:1px solid var(--line);background:rgba(15,3,9,.3);font-size:12p
 <div id="letter" onclick="if(event.target===this)closeLetter()"><div class="letter"><h2>To my Bebu ♡</h2><p>Happy Monthsary, my love!</p><p>Thank you for being part of my life, for your love, your smile, and all the little moments that mean so much to me. I know we're not perfect, and some days won't always be easy, but I hope we never stop choosing each other.</p><p>I still want all the random talks, silly moments, adventures, and ordinary days with you. I want to keep making memories and growing together, one month at a time.</p><p>I'm not promising that everything will always be perfect. I'm promising that I'll keep trying, keep understanding, and keep choosing you.</p><h3>I love you so much, Bebu. ❤️</h3><p>Always yours,<br>Miggo ♡</p><button onclick="closeLetter()">Close with a kiss 💋</button></div></div>
 <section><h2>Send me some love, Bebu ♡</h2><p>Tap the heart and send me as many as you want.</p><div class="heart" onclick="sendHeart(event)">💗</div><h2 id="counter">0 hearts sent</h2><p id="reply">Waiting for your little hearts...</p></section>
 <section id="forever"><div style="font-size:55px">🌹</div><h1>Still you.</h1><p>Today, tomorrow, and all the months waiting for us.</p><p class="song-note">No matter how many months pass, I’ll always find my way back to you. ♡</p><div class="panel"><h2>Our little promises ♡</h2><p>♡ More months together<br>♡ More memories and adventures<br>♡ More patience and understanding<br>♡ More reasons to laugh<br>♡ Always choosing each other</p></div><h2>Happy Monthsary, Bebu!</h2><p>You're my favorite person. Always. ❤️</p><button onclick="finalSurprise()">One last surprise 🎀</button></section>
+<div id="finalSurpriseModal" role="dialog" aria-modal="true" aria-labelledby="surpriseTitle" onclick="if(event.target===this)closeFinalSurprise()">
+<div class="surprise-card">
+<div class="surprise-rose">🌹</div>
+<div style="font-size:13px;letter-spacing:3px;color:#9a3b5b">A LITTLE PROMISE FOR YOU</div>
+<h2 id="surpriseTitle">My Bebu, My Always ♡</h2>
+<p>If I could keep one moment forever, it would be any moment where I get to look at you and realize how lucky I am to love you.</p>
+<p>I don't know exactly what every tomorrow will look like, but I know I want to meet those tomorrows with you. More laughs, more hugs, more memories, and more chances to choose each other.</p>
+<p><strong>Thank you for being my favorite part of this lifetime.</strong></p>
+<div style="font-size:25px;letter-spacing:8px;margin:16px">♡ ♥ ♡</div>
+<h2 style="font-size:25px">I love you, Bebu. Palagi. ❤️</h2>
+<p style="font-style:italic">Happy Monthsary, my pretty girl.</p>
+<button class="surprise-close" onclick="closeFinalSurprise()">Close with a kiss 💋</button>
+</div></div>
 <footer>Made with love, just for Bebu ♡</footer>
 <script>
 let count=0;
@@ -129,7 +151,20 @@ function openLetter(){document.getElementById('letter').style.display='flex'}
 function closeLetter(){document.getElementById('letter').style.display='none'}
 function hearts(e){for(let i=0;i<18;i++){let x=document.createElement('span');x.className='float';x.textContent='♥';x.style.left=(e.clientX+Math.random()*100-50)+'px';x.style.top=e.clientY+'px';x.style.color='#ff9fba';x.style.fontSize=(16+Math.random()*20)+'px';document.body.appendChild(x);setTimeout(()=>x.remove(),3600)}}
 function sendHeart(e){count++;document.getElementById('counter').textContent=count+' hearts sent';let m=['Awww, one for me! ❤️','Sending you a big hug, bebu!','I love you more! 💗','Another heart, another kiss!','You make me smile.'];document.getElementById('reply').textContent=m[(count-1)%m.length];hearts(e)}
-function finalSurprise(){alert('If I had to choose all over again, I would still choose you. Happy Monthsary, Bebu. I love you! ❤️')}
+function finalSurprise(){
+ const modal=document.getElementById('finalSurpriseModal');
+ modal.classList.add('show');
+ document.body.style.overflow='hidden';
+ for(let i=0;i<24;i++){
+  setTimeout(()=>hearts({clientX:window.innerWidth/2,clientY:window.innerHeight*.72}),i*45);
+ }
+}
+function closeFinalSurprise(){
+ document.getElementById('finalSurpriseModal').classList.remove('show');
+ document.body.style.overflow='';
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFinalSurprise()});
 
 // Control the embedded official Palagi music video.
 let musicOn=false;

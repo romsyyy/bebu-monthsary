@@ -38,13 +38,21 @@ footer{text-align:center;padding:30px;color:#e99ab0}
 @keyframes heroArrive{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes portraitArrive{0%{opacity:0;transform:translateY(30px) scale(.78) rotate(-5deg)}70%{opacity:1;transform:translateY(-5px) scale(1.035) rotate(1deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
 @keyframes photoPop{0%{opacity:0;transform:translateY(35px) scale(.9) rotate(-4deg)}70%{opacity:1;transform:translateY(-5px) scale(1.025) rotate(1deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(-1deg)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none;filter:none}}
+
+.music-art{height:118px;display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,30px);margin:22px auto;color:#ffd0dc;font-size:42px;text-shadow:0 0 18px #ff8eae}
+.music-art span{display:inline-block;animation:musicFloat 2.2s ease-in-out infinite}
+.music-art span:nth-child(2){animation-delay:.25s}.music-art span:nth-child(3){animation-delay:.5s}.music-art span:nth-child(4){animation-delay:.75s}.music-art span:nth-child(5){animation-delay:1s}
+.music-art.playing span{animation-duration:1s}
+@keyframes musicFloat{0%,100%{transform:translateY(5px) rotate(-7deg);opacity:.65}50%{transform:translateY(-13px) rotate(7deg);opacity:1}}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.12;background-image:radial-gradient(#ffd5df 1px,transparent 1px);background-size:31px 31px}
+nav,section,footer{position:relative;z-index:2}
+\n@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none;filter:none}}
 @media(max-width:500px){nav{gap:11px;padding:12px 8px}nav a{font-size:12px}.music-btn{font-size:12px;padding:8px 11px}section{padding:60px 16px}.gallery{grid-template-columns:1fr;max-width:430px}.polaroid img{height:390px}.featured-love img{height:460px}}
 </style></head>
 <body>
-<nav><a href="#home">Bebu ♡</a><a href="#memories">Our moments</a><a href="#letterSection">Love letter</a><a href="#forever">Forever</a><a class="music-btn" href="#ourSong">♫ Our song</a></nav>
+<nav><a href="#home">Bebu ♡</a><a href="#memories">Our moments</a><a href="#letterSection">Love letter</a><a href="#forever">Forever</a><button class="music-btn" id="musicToggle" onclick="toggleMusic()">♫ Play our song</button></nav>
 <section class="hero" id="home"><div class="hero-content"><div class="eyebrow">A LITTLE SURPRISE MADE WITH LOVE</div><h1>Happy Monthsary,<br>Bebu ♡</h1><img class="hero-portrait" src="This is her.jpg" alt="My beautiful Bebu"><div class="portrait-caption">My favorite view will always be you. ♡</div><p>Another month with you, and my heart still chooses you every single day.</p><button onclick="openLetter()">Open your surprise 💌</button><div class="heart" onclick="hearts(event)">❤️</div><small>psst... tap the heart</small><p><small>Tap “Play our song” above for a little background melody ♫</small></p></div></section>
-<section id="ourSong"><div class="song-panel"><div class="eyebrow">THE SONG THAT REMINDS ME OF US</div><h2>Our song — “Lifetime” ♡</h2><p>By Ben&Ben. I wanted our little corner of the internet to have the song that means something to us.</p><div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/qdmYzmF07aA?rel=0" title="Ben&Ben - Lifetime Official Music Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="song-note">Tap play to listen. YouTube may show its video and controls; playback starts only when you press play.</p><a class="music-btn" href="https://www.youtube.com/watch?v=qdmYzmF07aA" target="_blank" rel="noopener">Open official music video ♫</a></div></section>
+<section id="ourSong"><div class="song-panel"><div class="eyebrow">A LITTLE MELODY, JUST FOR US</div><h2>Our song — “Lifetime” ♡</h2><p>A soft, original acoustic-style instrumental with a warm, gentle melody — made to capture the feeling of our song.</p><div class="music-art" id="musicArt"><span>♪</span><span>♫</span><span>♪</span><span>♡</span><span>♫</span></div><button class="music-btn" id="mainMusicToggle" onclick="toggleMusic()">♫ Play our melody</button><p class="song-note">Tap play whenever you want a little background music. You can pause it anytime.</p></div></section>
 <section id="memories"><h2>Our little memories ♡</h2><p>Some of my favorite moments are the ones I get to share with you.</p>
 <div class="featured-love"><img src="This is her.jpg" alt="My pretty Bebu, the girl I love"><strong>My pretty Bebu — the girl who has my whole heart. ♡</strong></div>
 <div class="gallery">
@@ -59,9 +67,9 @@ footer{text-align:center;padding:30px;color:#e99ab0}
 <div class="reason" onclick="this.classList.toggle('open')"><b>♡ 04</b><span>Because you're you, and that's my favorite.</span></div>
 </div></section>
 <section id="letterSection"><div class="panel"><div style="font-size:42px">💌</div><h2>A letter for my Bebu</h2><p>There's something I want you to read whenever you miss me.</p><button onclick="openLetter()">Read my letter ♡</button></div></section>
-<div id="letter" onclick="if(event.target===this)closeLetter()"><div class="letter"><h2>To my Bebu ♡</h2><p>Happy Monthsary, my love!</p><p>Thank you for being part of my life, for your love, your smile, and all the little moments that mean so much to me. I know we're not perfect, and some days won't always be easy, but I hope we never stop choosing each other.</p><p>I still want all the random talks, silly moments, adventures, and ordinary days with you. I want to keep making memories and growing together, one month at a time.</p><p>I'm not promising that everything will always be perfect. I'm promising that I'll keep trying, keep understanding, and keep choosing you.</p><h3>I love you so much, Bebu. ❤️</h3><p>Always yours,<br>Romeo ♡</p><button onclick="closeLetter()">Close with a kiss 💋</button></div></div>
+<div id="letter" onclick="if(event.target===this)closeLetter()"><div class="letter"><h2>To my Bebu ♡</h2><p>Happy Monthsary, my love!</p><p>Thank you for being part of my life, for your love, your smile, and all the little moments that mean so much to me. I know we're not perfect, and some days won't always be easy, but I hope we never stop choosing each other.</p><p>I still want all the random talks, silly moments, adventures, and ordinary days with you. I want to keep making memories and growing together, one month at a time.</p><p>I'm not promising that everything will always be perfect. I'm promising that I'll keep trying, keep understanding, and keep choosing you.</p><h3>I love you so much, Bebu. ❤️</h3><p>Always yours,<br>Miggo ♡</p><button onclick="closeLetter()">Close with a kiss 💋</button></div></div>
 <section><h2>Send me some love, Bebu ♡</h2><p>Tap the heart and send me as many as you want.</p><div class="heart" onclick="sendHeart(event)">💗</div><h2 id="counter">0 hearts sent</h2><p id="reply">Waiting for your little hearts...</p></section>
-<section id="forever"><div style="font-size:55px">🌹</div><h1>Still you.</h1><p>Today, tomorrow, and all the months waiting for us.</p><div class="panel"><h2>Our little promises ♡</h2><p>♡ More months together<br>♡ More memories and adventures<br>♡ More patience and understanding<br>♡ More reasons to laugh<br>♡ Always choosing each other</p></div><h2>Happy Monthsary, Bebu!</h2><p>You're my favorite person. Always. ❤️</p><button onclick="finalSurprise()">One last surprise 🎀</button></section>
+<section id="forever"><div style="font-size:55px">🌹</div><h1>Still you.</h1><p>Today, tomorrow, and all the months waiting for us.</p><p class="song-note">No matter how many months pass, I’ll always find my way back to you. ♡</p><div class="panel"><h2>Our little promises ♡</h2><p>♡ More months together<br>♡ More memories and adventures<br>♡ More patience and understanding<br>♡ More reasons to laugh<br>♡ Always choosing each other</p></div><h2>Happy Monthsary, Bebu!</h2><p>You're my favorite person. Always. ❤️</p><button onclick="finalSurprise()">One last surprise 🎀</button></section>
 <footer>Made with love, just for Bebu ♡</footer>
 <script>
 let count=0;
@@ -70,7 +78,36 @@ function closeLetter(){document.getElementById('letter').style.display='none'}
 function hearts(e){for(let i=0;i<18;i++){let x=document.createElement('span');x.className='float';x.textContent='♥';x.style.left=(e.clientX+Math.random()*100-50)+'px';x.style.top=e.clientY+'px';x.style.color='#ff9fba';x.style.fontSize=(16+Math.random()*20)+'px';document.body.appendChild(x);setTimeout(()=>x.remove(),3600)}}
 function sendHeart(e){count++;document.getElementById('counter').textContent=count+' hearts sent';let m=['Awww, one for me! ❤️','Sending you a big hug, bebu!','I love you more! 💗','Another heart, another kiss!','You make me smile.'];document.getElementById('reply').textContent=m[(count-1)%m.length];hearts(e)}
 function finalSurprise(){alert('If I had to choose all over again, I would still choose you. Happy Monthsary, Bebu. I love you! ❤️')}
-// Reveal each section and memory as it enters the screen.
+
+// Original acoustic-inspired plucked melody, generated in the browser.
+let audioCtx=null,musicTimer=null,musicOn=false,step=0;
+const chordNotes=[[196,247,294,392],[165,220,262,330],[131,196,247,294],[147,220,262,330]];
+function pluck(freq,when,duration=1.7,volume=.055){
+ const ctx=audioCtx, master=ctx.createGain();master.gain.setValueAtTime(volume,when);master.gain.exponentialRampToValueAtTime(.0001,when+duration);master.connect(ctx.destination);
+ [1,2,3,4].forEach((harmonic,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=i===0?'triangle':'sine';osc.frequency.value=freq*harmonic;gain.gain.value=[1,.28,.12,.045][i];osc.connect(gain);gain.connect(master);osc.start(when);osc.stop(when+duration)});
+}
+function playBar(){
+ if(!musicOn)return;
+ const chord=chordNotes[step%chordNotes.length],now=audioCtx.currentTime+.04;
+ // Gentle finger-picked arpeggio with a soft bass note.
+ pluck(chord[0]/2,now,2.5,.045);
+ [0,2,1,3,2,1,0,2].forEach((n,i)=>pluck(chord[n],now+i*.29,1.55,.035));
+ step++;
+}
+function setMusicLabel(){
+ const label=musicOn?'Ⅱ Pause melody':'♫ Play our melody';
+ ['musicToggle','mainMusicToggle'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=label});
+ const art=document.getElementById('musicArt');if(art)art.classList.toggle('playing',musicOn);
+}
+function toggleMusic(){
+ if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.state==='suspended')audioCtx.resume();
+ musicOn=!musicOn;
+ if(musicOn){playBar();musicTimer=setInterval(playBar,2350)}
+ else{clearInterval(musicTimer)}
+ setMusicLabel();
+}
+\n// Reveal each section and memory as it enters the screen.
 const revealTargets=document.querySelectorAll('section:not(.hero),.featured-love,.polaroid,.song-panel,.panel,.reason,video');
 revealTargets.forEach((el,index)=>{el.classList.add('reveal');if(el.classList.contains('reason'))el.style.transitionDelay=(index%4)*70+'ms'});
 if('IntersectionObserver' in window){

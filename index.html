@@ -22,7 +22,10 @@ video{width:100%;max-width:560px;border:8px solid #fff0f2;border-radius:15px;box
 #finalSurpriseModal.show{display:flex}
 .surprise-card{position:relative;max-width:520px;width:100%;padding:34px 26px;text-align:center;color:#64152f;background:linear-gradient(145deg,#fff4f5,#f5c4d1);border:5px solid #d77b98;border-radius:28px;box-shadow:0 0 0 8px #5b1230,0 25px 90px #0009;animation:surpriseIn .75s cubic-bezier(.16,1,.3,1) both}
 .surprise-card h2{color:#8a2448;font-size:clamp(27px,6vw,39px);margin:10px}
-.surprise-card p{margin:12px auto;line-height:1.85}
+.surprise-card p{margin:12px auto;line-height:1.85;color:#64152f!important;font-size:clamp(15px,2.1vw,18px);font-weight:500;text-shadow:none;opacity:1}
+.surprise-card p strong{color:#64152f!important;font-weight:800}
+.surprise-card h2{color:#7b1e40!important}
+.surprise-card .surprise-close{color:#fff!important}
 .surprise-rose{font-size:58px;animation:roseSway 2.5s ease-in-out infinite}
 .surprise-close{background:#741b3c}
 @keyframes surpriseIn{from{opacity:0;transform:translateY(35px) scale(.78) rotate(-3deg)}to{opacity:1;transform:translateY(0) scale(1) rotate(0)}}

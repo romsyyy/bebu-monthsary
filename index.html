@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Monthsary, Bebu ♡</title>
+<style>
+:root{--wine:#3b071b;--red:#751b3b;--pink:#ffb4c8;--cream:#fff0f2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at top,#68162f,var(--wine) 60%);color:var(--cream);font-family:Georgia,serif;overflow-x:hidden}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:clamp(12px,4vw,42px);padding:17px;background:#250510eF;border-bottom:1px solid #bd5576}nav a{color:var(--pink);text-decoration:none;font-size:14px}
+section{min-height:75vh;padding:75px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hero{min-height:90vh;background:linear-gradient(#30061488,#300614aa),url('This is ours cute.jpg') center/cover}
+h1{font-size:clamp(42px,9vw,76px);color:#ffb0c5;text-shadow:0 0 22px #ff477e;margin:12px}h2{color:#ffb5c9}p{line-height:1.8;max-width:650px}.eyebrow{letter-spacing:4px;font-size:12px}
+button{background:linear-gradient(135deg,#a72c53,#68142f);border:1px solid #ffc1d1;color:white;border-radius:30px;padding:13px 23px;margin:8px;cursor:pointer;font:inherit;transition:.2s}button:hover{transform:translateY(-2px);box-shadow:0 0 18px #ff8eae}
+.panel{background:#5a1029c9;border:1px solid #d87996;border-radius:22px;padding:25px;max-width:680px;width:100%;box-shadow:0 15px 45px #16020b88}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;max-width:900px;width:100%}.polaroid{background:#fff0f2;color:#58152d;padding:10px 10px 17px;transform:rotate(-2deg);box-shadow:0 10px 25px #16020b88}.polaroid:nth-child(even){transform:rotate(2deg)}.polaroid img{width:100%;height:230px;object-fit:cover;display:block}.polaroid p{margin:8px 0 0;font-style:italic}
+video{width:100%;max-width:560px;border:8px solid #fff0f2;border-radius:15px;box-shadow:0 12px 35px #16020b88}
+.reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;max-width:650px;width:100%}.reason{min-height:125px;border-radius:17px;border:1px solid #e58aa5;background:#6a1734;padding:18px;cursor:pointer;display:grid;place-items:center}.reason span{display:none}.reason.open span{display:block}.reason.open b{display:none}
+#letter{display:none;position:fixed;inset:0;z-index:20;background:#10030bdc;align-items:center;justify-content:center;padding:18px}.letter{background:var(--cream);color:#5b1630;border-radius:20px;padding:28px;max-width:480px;max-height:85vh;overflow:auto;line-height:1.8;box-shadow:0 0 45px #ff91b4}
+.heart{font-size:58px;cursor:pointer;filter:drop-shadow(0 0 12px #ff8bad);animation:pulse 1.3s infinite}@keyframes pulse{50%{transform:scale(1.13)}}
+.float{position:fixed;z-index:30;pointer-events:none;animation:rise 3.5s linear forwards}@keyframes rise{to{transform:translateY(-100vh) rotate(35deg);opacity:0}}
+footer{text-align:center;padding:30px;color:#e99ab0}
+@media(max-width:500px){nav{gap:13px}nav a{font-size:12px}section{padding:60px 16px}}
+</style></head>
+<body>
+<nav><a href="#home">Bebu ♡</a><a href="#memories">Our moments</a><a href="#letterSection">Love letter</a><a href="#forever">Forever</a></nav>
+<section class="hero" id="home"><div class="eyebrow">A LITTLE SURPRISE MADE WITH LOVE</div><h1>Happy Monthsary,<br>Bebu ♡</h1><p>Another month with you, and my heart still chooses you every single day.</p><button onclick="openLetter()">Open your surprise 💌</button><div class="heart" onclick="hearts(event)">❤️</div><small>psst... tap the heart</small></section>
+<section id="memories"><h2>Our little memories ♡</h2><p>Some of my favorite moments are the ones I get to share with you.</p>
+<div class="gallery">
+<div class="polaroid"><img src="This is her.jpg" alt="My pretty Bebu"><p>My pretty girl ♡</p></div>
+<div class="polaroid"><img src="This is us.jpg" alt="A picture of us"><p>My favorite us</p></div>
+<div class="polaroid"><img src="This is ours cute 2.jpg" alt="Our memory"><p>Always a favorite</p></div>
+<div class="polaroid"><img src="This is ours cute.jpg" alt="Our memory"><p>More memories, please ♡</p></div>
+</div><h2>And a little moving memory...</h2><video controls playsinline preload="metadata"><source src="boomerang of us cute.mp4" type="video/mp4">Your browser does not support video.</video></section>
+<section><h2>Reasons why I love you ♡</h2><p>Tap each card, bebu.</p><div class="reasons">
+<div class="reason" onclick="this.classList.toggle('open')"><b>♡ 01</b><span>Your smile makes my day better.</span></div>
+<div class="reason" onclick="this.classList.toggle('open')"><b>♡ 02</b><span>You make even ordinary days special.</span></div>
+<div class="reason" onclick="this.classList.toggle('open')"><b>♡ 03</b><span>I love your kulit and little ways.</span></div>
+<div class="reason" onclick="this.classList.toggle('open')"><b>♡ 04</b><span>Because you're you, and that's my favorite.</span></div>
+</div></section>
+<section id="letterSection"><div class="panel"><div style="font-size:42px">💌</div><h2>A letter for my Bebu</h2><p>There's something I want you to read whenever you miss me.</p><button onclick="openLetter()">Read my letter ♡</button></div></section>
+<div id="letter" onclick="if(event.target===this)closeLetter()"><div class="letter"><h2>To my Bebu ♡</h2><p>Happy Monthsary, my love!</p><p>Thank you for being part of my life, for your love, your smile, and all the little moments that mean so much to me. I know we're not perfect, and some days won't always be easy, but I hope we never stop choosing each other.</p><p>I still want all the random talks, silly moments, adventures, and ordinary days with you. I want to keep making memories and growing together, one month at a time.</p><p>I'm not promising that everything will always be perfect. I'm promising that I'll keep trying, keep understanding, and keep choosing you.</p><h3>I love you so much, Bebu. ❤️</h3><p>Always yours,<br>Romeo ♡</p><button onclick="closeLetter()">Close with a kiss 💋</button></div></div>
+<section><h2>Send me some love, Bebu ♡</h2><p>Tap the heart and send me as many as you want.</p><div class="heart" onclick="sendHeart(event)">💗</div><h2 id="counter">0 hearts sent</h2><p id="reply">Waiting for your little hearts...</p></section>
+<section id="forever"><div style="font-size:55px">🌹</div><h1>Still you.</h1><p>Today, tomorrow, and all the months waiting for us.</p><div class="panel"><h2>Our little promises ♡</h2><p>♡ More months together<br>♡ More memories and adventures<br>♡ More patience and understanding<br>♡ More reasons to laugh<br>♡ Always choosing each other</p></div><h2>Happy Monthsary, Bebu!</h2><p>You're my favorite person. Always. ❤️</p><button onclick="finalSurprise()">One last surprise 🎀</button></section>
+<footer>Made with love, just for Bebu ♡</footer>
+<script>
+let count=0;
+function openLetter(){document.getElementById('letter').style.display='flex'}
+function closeLetter(){document.getElementById('letter').style.display='none'}
+function hearts(e){for(let i=0;i<18;i++){let x=document.createElement('span');x.className='float';x.textContent='♥';x.style.left=(e.clientX+Math.random()*100-50)+'px';x.style.top=e.clientY+'px';x.style.color='#ff9fba';x.style.fontSize=(16+Math.random()*20)+'px';document.body.appendChild(x);setTimeout(()=>x.remove(),3600)}}
+function sendHeart(e){count++;document.getElementById('counter').textContent=count+' hearts sent';let m=['Awww, one for me! ❤️','Sending you a big hug, bebu!','I love you more! 💗','Another heart, another kiss!','You make me smile.'];document.getElementById('reply').textContent=m[(count-1)%m.length];hearts(e)}
+function finalSurprise(){alert('If I had to choose all over again, I would still choose you. Happy Monthsary, Bebu. I love you! ❤️')}
+</script></body></html>

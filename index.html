@@ -107,7 +107,8 @@ function toggleMusic(){
  else{clearInterval(musicTimer)}
  setMusicLabel();
 }
-\n// Reveal each section and memory as it enters the screen.
+
+// Reveal each section and memory as it enters the screen.
 const revealTargets=document.querySelectorAll('section:not(.hero),.featured-love,.polaroid,.song-panel,.panel,.reason,video');
 revealTargets.forEach((el,index)=>{el.classList.add('reveal');if(el.classList.contains('reason'))el.style.transitionDelay=(index%4)*70+'ms'});
 if('IntersectionObserver' in window){

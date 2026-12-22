@@ -152,9 +152,17 @@ function toggleMusic(){
 const revealTargets=document.querySelectorAll('section:not(.hero),.featured-love,.polaroid,.song-panel,.panel,.reason,video');
 revealTargets.forEach((el,index)=>{el.classList.add('reveal');if(el.classList.contains('reason'))el.style.transitionDelay=(index%4)*70+'ms'});
 if('IntersectionObserver' in window){
- const revealObserver=new IntersectionObserver((entries,observer)=>{
-  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}});
- },{threshold:.14,rootMargin:'0px 0px -45px 0px'});
+ // Replay reveals in either scroll direction: entering the viewport animates
+ // the element in; leaving it resets the hidden state for the next pass.
+ const revealObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add('is-visible');
+   }else{
+    entry.target.classList.remove('is-visible');
+   }
+  });
+ },{threshold:0.12,rootMargin:'0px 0px -35px 0px'});
  revealTargets.forEach(el=>revealObserver.observe(el));
 }else{revealTargets.forEach(el=>el.classList.add('is-visible'))}
 // A gentle heart burst when Bebu taps her featured portrait.
